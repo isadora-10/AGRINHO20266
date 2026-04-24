@@ -1,0 +1,47 @@
+/* Configurações Gerais */
+:root {
+    --primaria: #2e7d32;      /* Verde escuro (Natureza/Produção) */
+    --sec/* Configurações Gerais */
+:root {
+    --primaria: #2e7d32;      /* Verde escuro (Natureza/Produção) */
+    --secundaria: #81c784;    /* Verde claro (Sustentabilidade) */
+    --agua: #2196f3;          /* Azul (Recursos Hídricos) */
+    --alerta: #e53935;        /* Vermelho (Desequilíbrio) */
+    --fundo: #f4f7f6;         /* Cinza muito claro (Limpeza/Tech) */
+    --texto: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Cartão Principal do Simulador */
+.container {
+    background:undaria: #81c784;    /* Verde claro (Sustentabilidade) */
+    --agua: #2196f3;          /* Azul (Recursos Hídricos) */
+    --alerta: #e53935;        /* Vermelho (Desequilíbrio) */
+    --fundo: #f4f7f6;         /* Cinza muito claro (Limpeza/Tech) */
+    --texto: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Cartão Principal do Simulador */
+.container {
+    background:
