@@ -1,166 +1,115 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador Agrinho 2026 - Estufa Sustentável</title>
-    <style>
-        :root {
-            --primaria: #2e7d32;
-            --secundaria: #81c784;
-            --alerta: #e53935;
-            --fundo: #f1f8e9;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--fundo);
-            display: flex;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            max-width: 500px;
-            width: 100%;
-            text-align: center;
-        }
-
-        h1 { color: var(--primaria); font-size: 1.5rem; }
-        .tema { font-size: 0.8rem; color: #666; margin-bottom: 20px; }
-
-        .planta-container {
-            font-size: 80px;
-            margin: 20px 0;
-            transition: transform 0.3s;
-        }
-
-        .status-box {
-            background: #eee;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-
-        .controles {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        button {
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .btn-agua { background: #2196f3; color: white; }
-        .btn-sol { background: #ffb300; color: white; }
-        button:hover { opacity: 0.8; }
-
-        .metricas {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            color: #555;
-            border-top: 1px solid #ddd;
-            padding-top: 10px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="container">
+        <header class="hero">
+            <div>
+                <span class="badge">Agrinho 2026</span>
+                <h1>Simulador de Estufa Sustentável</h1>
+                <p>Monitore água, saúde e equilíbrio ambiental de uma planta em uma estufa interativa.</p>
+            </div>
+            <div class="hero-icon">🌿</div>
+        </header>
 
-<div class="container">
-    <h1>🍅 Simulador Tomate-Cereja</h1>
-    <p class="tema">Agro Forte, Futuro Sustentável</p>
+        <section class="card status-card">
+            <div class="status-label">Saúde da Planta</div>
+            <div class="status-value" id="saude">100%</div>
+            <p id="mensagem">Sua planta está pronta para crescer.</p>
+        </section>
 
-    <div id="planta" class="planta-container">🌱</div>
+        <section class="card planta-card">
+            <div id="planta" class="plant-icon">🌱</div>
+            <div class="controls">
+                <button class="btn btn-water" type="button" onclick="acao('regar')">Regar Planta 💧</button>
+                <button class="btn btn-sun" type="button" onclick="acao('sol')">Abrir Estufa ☀️</button>
+            </div>
+        </section>
 
-    <div class="status-box">
-        <div id="mensagem">A planta acabou de ser plantada!</div>
-        <strong>Saúde: <span id="saude">100</span>%</strong>
-    </div>
+        <section class="card metrics-card">
+            <div class="metric">
+                <span>Água usada</span>
+                <strong id="gasto-agua">0</strong> L
+            </div>
+            <div class="metric">
+                <span>Equilíbrio ambiental</span>
+                <strong id="equilibrio">Excelente</strong>
+            </div>
+        </section>
+    </main>
 
-    <div class="controles">
-        <button class="btn-agua" onclick="acao('regar')">Regar Planta 💧</button>
-        <button class="btn-sol" onclick="acao('sol')">Abrir Estufa ☀️</button>
-    </div>
+    <script>
+        let saude = 100;
+        let aguaGasta = 0;
+        let estagio = 0;
+        const emojis = ['🌱', '🌿', '🍅'];
 
-    <div class="metricas">
-        <p>Água utilizada: <span id="gasto-agua">0</span> Litros</p>
-        <p>Equilíbrio Ambiental: <span id="equilibrio">Excelente</span></p>
-    </div>
-</div>
+        function atualizarInterface() {
+            document.getElementById('saude').textContent = `${saude}%`;
+            document.getElementById('gasto-agua').textContent = aguaGasta;
 
-<script>
-    let saude = 100;
-    let aguaGasta = 0;
-    let estagio = 0; // 0=broto, 1=crescendo, 2=fruto
-    const emojis = ["🌱", "🌿", "🍅"];
+            const mensagem = document.getElementById('mensagem');
+            const planta = document.getElementById('planta');
+            const equilibrio = document.getElementById('equilibrio');
 
-    function atualizarInterface() {
-        document.getElementById('saude').innerText = saude;
-        document.getElementById('gasto-agua').innerText = aguaGasta;
-        
-        const msg = document.getElementById('mensagem');
-        const planta = document.getElementById('planta');
-        const eq = document.getElementById('equilibrio');
+            if (saude > 80 && aguaGasta >= 5 && estagio < 1) {
+                estagio = 1;
+                planta.textContent = emojis[1];
+                mensagem.textContent = 'Sua planta está crescendo com saúde!';
+            }
 
-        // Lógica de evolução
-        if (saude > 80 && aguaGasta > 5 && estagio < 1) {
-            estagio = 1;
-            planta.innerText = emojis[1];
-            msg.innerText = "Sua planta está crescendo forte!";
-        } else if (saude > 90 && aguaGasta > 15 && estagio < 2) {
-            estagio = 2;
-            planta.innerText = emojis[2];
-            msg.innerText = "Parabéns! Tomates prontos para colheita sustentável!";
+            if (saude > 90 && aguaGasta >= 15 && estagio < 2) {
+                estagio = 2;
+                planta.textContent = emojis[2];
+                mensagem.textContent = 'Parabéns! Os tomates estão prontos para colher.';
+            }
+
+            if (aguaGasta > 30) {
+                equilibrio.textContent = 'Atenção: uso excessivo de água';
+                equilibrio.classList.add('warning');
+                saude = Math.max(0, saude - 2);
+            } else {
+                equilibrio.textContent = 'Excelente';
+                equilibrio.classList.remove('warning');
+            }
+
+            if (saude <= 0) {
+                saude = 0;
+                planta.textContent = '🍂';
+                mensagem.textContent = 'A planta não resistiu ao desequilíbrio.';
+            }
         }
 
-        // Lógica de equilíbrio (sustentabilidade)
-        if (aguaGasta > 30) {
-            eq.innerText = "Desperdício detectado! ⚠️";
-            eq.style.color = "red";
-            saude -= 5;
-        }
-        
-        if (saude <= 0) {
-            planta.innerText = "🍂";
-            msg.innerText = "A planta morreu por falta de equilíbrio.";
-            saude = 0;
-        }
-    }
+        function acao(tipo) {
+            if (saude <= 0) return;
 
-    function acao(tipo) {
-        if (saude <= 0) return;
+            if (tipo === 'regar') {
+                aguaGasta += 2;
+                saude = Math.min(100, saude + 8);
+                document.getElementById('mensagem').textContent = 'Você regou a planta com cuidado.';
+            }
 
-        if (tipo === 'regar') {
-            aguaGasta += 2;
-            saude = Math.min(100, saude + 10);
-            document.getElementById('mensagem').innerText = "Você hidratou a planta.";
-        } else if (tipo === 'sol') {
-            saude = Math.min(100, saude + 5);
-            document.getElementById('mensagem').innerText = "Luz solar captada com eficiência.";
-        }
-        
-        atualizarInterface();
-    }
+            if (tipo === 'sol') {
+                saude = Math.min(100, saude + 5);
+                document.getElementById('mensagem').textContent = 'Luz solar perfeita para a estufa.';
+            }
 
-    // Simulador de perda de saúde natural (tempo passando)
-    setInterval(() => {
-        if (saude > 0) {
-            saude -= 1;
             atualizarInterface();
         }
-    }, 3000);
 
-</script>
+        setInterval(() => {
+            if (saude > 0) {
+                saude = Math.max(0, saude - 1);
+                atualizarInterface();
+            }
+        }, 4000);
 
+        atualizarInterface();
+    </script>
 </body>
 </html>
